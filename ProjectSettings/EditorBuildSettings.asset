@@ -6,8 +6,14 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Scenes/startGame.unity
+    guid: 4bd5891ebba0f4f8c85060876b549803
+  - enabled: 1
+    path: Assets/Scenes/platformer.unity
+    guid: 3343a282c44084fb2942250e53f07c1f
+  - enabled: 1
+    path: Assets/Scenes/youreWinner.unity
+    guid: 6d269a327e00b482c9d3c919f46ef05f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
