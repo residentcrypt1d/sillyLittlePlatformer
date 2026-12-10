@@ -8,8 +8,8 @@ public class CameraFollow : MonoBehaviour
 
  private void LateUpdate() // will happen after update
  {
-  Vector3 desiredPos = playerTrans.position + offset;
-  Vector3 smoothPos = Vector3.Lerp(transform.position, desiredPos, smoothSpeed * Time.deltaTime);
+  Vector3 desiredPos = playerTrans.position + offset; // weeeeee 
+  Vector3 smoothPos = Vector3.Lerp(transform.position, desiredPos, smoothSpeed * Time.deltaTime); // making the camera move smoothly
   transform.position = smoothPos;
  }
 }
