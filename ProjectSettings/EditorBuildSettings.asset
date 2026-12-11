@@ -9,8 +9,11 @@ EditorBuildSettings:
     path: Assets/Scenes/startGame.unity
     guid: 4bd5891ebba0f4f8c85060876b549803
   - enabled: 1
-    path: Assets/Scenes/platformer.unity
+    path: Assets/Scenes/level1.unity
     guid: 3343a282c44084fb2942250e53f07c1f
+  - enabled: 1
+    path: Assets/Scenes/level2.unity
+    guid: 98cb6747a223c4bd18176a7d2f373dcf
   - enabled: 1
     path: Assets/Scenes/youreWinner.unity
     guid: 6d269a327e00b482c9d3c919f46ef05f

@@ -5,7 +5,7 @@ public class GameManager : MonoBehaviour
 {
     public void RestartGame()
     {
-        SceneManager.LoadScene("platformer");
+        SceneManager.LoadScene("level1");
     }
     
     public void TitleScreen()

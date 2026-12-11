@@ -2,50 +2,46 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class Player : MonoBehaviour
 {
     private InputAction moveInput;
     private Vector2 inputForce;
+    private Vector2 spawnPosition;
 
     public float speed;
     public float jumpPower;
 
     public Rigidbody2D myBody;
-    [SerializeField] private float playerHealth = 3;
+    public float playerHealth = 3;
 
     public Transform groundCheck;
 
-    public float
-        checkSize; // also commonly seen as "checkRadius". you could set up colliders for this stuff, but you could also NOT
-
-    public LayerMask
-        groundLayer; // layers are useful, specify what things in the game world can interact with each other.
-
-    private bool onGround; // are we on the ground? yes or no
-
-    private Vector2 spawnPosition;
+    public float checkSize;
+    public LayerMask groundLayer;
+    private bool onGround;
 
     private SpriteRenderer myRenderer;
+    public TMP_Text myHealthText;
 
     void Start()
     {
         moveInput = InputSystem.actions.FindAction("Move");
         spawnPosition = transform.position;
-        myRenderer = GetComponent<SpriteRenderer>();
+        myRenderer = GetComponent<SpriteRenderer>(); // not even using this but if i *were*...
+        myHealthText.text = "health: " + playerHealth;
     }
 
     void Update()
     {
-        inputForce =
-            moveInput.ReadValue<Vector2>(); // basic directional movement (d pad, wasd, etc.) & gives us access to info
+        inputForce = moveInput.ReadValue<Vector2>(); // basic directional movement
     }
 
     void FixedUpdate()
     {
         myBody.linearVelocityX = inputForce.x * speed;
-        if (inputForce.y > 0 &&
-            onGround == true) // we never want to move down, so we're checking to see that we're getting a positive # :-)
+        if (inputForce.y > 0 && onGround) // we never want to move down, so we're checking to see that we're getting a positive # :-)
         {
             myBody.linearVelocityY = inputForce.y * jumpPower;
         }
@@ -60,38 +56,40 @@ public class Player : MonoBehaviour
         if (collision.gameObject.tag == "win")
         {
             SceneManager.LoadScene("youreWinner");
-            Debug.Log("you're winner!");
         }
-
-        if (collision.gameObject.tag == "respawn")
+        if (collision.gameObject.tag == "nextLevel")
         {
-            transform.position = spawnPosition;
-            playerHealth = 3;
-            Debug.Log("collided with " + collision.gameObject.name);
-
+            SceneManager.LoadScene("level2");
         }
-
+        if (collision.gameObject.tag == "respawn" || playerHealth <= 0)
+        {
+            Respawn();
+        }
         if (collision.gameObject.tag == "yeowch")
         {
-            playerHealth--;
-            myBody.linearVelocity = new Vector2(myBody.linearVelocity.x, jumpPower);
-            Debug.Log("you took damage!");
-            StartCoroutine(BlinkRed());
-        }
-
-        if (playerHealth <= 0)
-        {
-            transform.position = spawnPosition;
-            playerHealth = 3;
-            Debug.Log("you died rip bozo");
-
+            TakeDamage();
         }
     }
 
-    private IEnumerator BlinkRed()
+    private IEnumerator BlinkRed() // player flashes red when they take damage 
     {
         myRenderer.color = Color.violetRed;
         yield return new WaitForSeconds(0.3f);
         myRenderer.color = Color.white;
+    }
+
+    private void TakeDamage()
+    {
+        playerHealth--;
+        myHealthText.text = "health: " + playerHealth;
+        myBody.linearVelocity = new Vector2(myBody.linearVelocity.x, jumpPower);
+        StartCoroutine(BlinkRed());
+    }
+
+    private void Respawn()
+    {
+        transform.position = spawnPosition;
+        playerHealth = 3;
+        myHealthText.text = "health: " + playerHealth;
     }
 }

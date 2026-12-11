@@ -7,6 +7,7 @@ TagManager:
   - respawn
   - yeowch
   - win
+  - nextLevel
   layers:
   - Default
   - TransparentFX
